@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>AutoSinal | Detector de Ciladas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h1 class="text-center mb-4">🚗 AutoSinal: Detector de Ciladas</h1>
+            <p class="text-center text-muted">Cole a descrição de um anúncio de carro usado abaixo e nossa IA baseada em regras identificará sinais de risco ocultos no texto.</p>
+            
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <textarea class="form-control" name="anuncio_texto" rows="6" placeholder="Ex: Vendo Palio 2010, ar não gela, passagem por leilão, motor batendo tucho..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Analisar Anúncio</button>
+                    </form>
+                </div>
+            </div>
+
+            {% if analisado %}
+            <div class="card border-{{ cor }} shadow-sm">
+                <div class="card-header bg-{{ cor }} text-white text-center">
+                    <h4 class="mb-0">Score de Risco: {{ score }}%</h4>
+                </div>
+                <div class="card-body text-center">
+                    <h5 class="card-title">{{ veredito }}</h5>
+                    
+                    {% if alertas %}
+                        <hr>
+                        <p class="text-muted mb-2">Termos suspeitos detectados:</p>
+                        <div>
+                            {% for alerta in alertas %}
+                                <span class="badge bg-danger fs-6 m-1">{{ alerta }}</span>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="text-success mt-3">Excelente! Não detectamos jargões de risco no texto.</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
