@@ -25,7 +25,7 @@ O sistema não apenas busca palavras, mas as categoriza por peso de impacto no v
 ## 🚀 Como rodar o projeto localmente
 
 1. Clone este repositório:
-   `git clone https://github.com/seu-usuario/autosinal.git`
+   `git clone https://github.com/mikeds411/autosinal.git`
 2. Crie e ative um ambiente virtual:
    `python -m venv venv`
    `source venv/bin/activate` (Linux/Mac) ou `venv\Scripts\activate` (Windows)
